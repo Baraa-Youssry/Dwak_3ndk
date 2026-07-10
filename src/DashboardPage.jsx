@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useSettings } from './SettingsContext';
 import './admin.css';
 import {
   AreaChart,
@@ -76,23 +76,8 @@ const CustomTooltip = ({ active, payload, label }) => {
 
 export default function DashboardPage() {
   const navigate = useNavigate();
-  const [darkMode, setDarkMode] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') !== 'light';
-    }
-    return true;
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.remove('light-theme');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.add('light-theme');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [darkMode]);
+  const { theme, toggleTheme } = useSettings();
+  const darkMode = theme === 'dark';
 
   return (
     <div className="app-layout admin" dir="rtl" lang="ar">
@@ -146,7 +131,7 @@ export default function DashboardPage() {
         <button
           className="topbar-icon-btn"
           id="dark-mode-toggle"
-          onClick={() => setDarkMode(!darkMode)}
+          onClick={toggleTheme}
           title="تبديل الوضع الليلي"
         >
           {darkMode ? '☀️' : '🌙'}

@@ -1,27 +1,10 @@
 import { Link } from 'react-router-dom'
+import { useSettings } from './SettingsContext'
 
-function Header(props) {
-  const {
-    t,
-    isAr,
-    darkMode,
-    setDarkMode,
-    lang,
-    setLang,
-    minimal,
-    // alternative prop names used by some pages
-    language,
-    onToggleLanguage,
-    theme,
-    onToggleTheme,
-    onToggleLang,
-  } = props || {}
-
-  const effectiveLang = lang ?? language ?? 'ar'
-  const effectiveSetLang = setLang ?? onToggleLanguage ?? onToggleLang
-  const effectiveDark = darkMode ?? theme === 'dark'
-  const effectiveSetDark = setDarkMode ?? onToggleTheme
-  const isArabic = isAr ?? effectiveLang === 'ar'
+function Header({ t, minimal }) {
+  const { lang, toggleLang, theme, toggleTheme } = useSettings()
+  const isArabic = lang === 'ar'
+  const isDark = theme === 'dark'
 
   const text = {
     brand: t?.brand ?? 'دواك عندك',
@@ -32,9 +15,6 @@ function Header(props) {
       t?.searchPlaceholder ??
       (isArabic ? 'ابحث عن الأدوية...' : 'Search medications...'),
   }
-
-  const toggleLang = () => effectiveSetLang?.(isArabic ? 'en' : 'ar')
-  const toggleDark = () => effectiveSetDark?.(!effectiveDark)
 
   return (
     <header className="top-app-bar">
@@ -68,26 +48,22 @@ function Header(props) {
             </Link>
           </>
         )}
-        {effectiveSetLang && (
-          <button
-            className="lang-toggle"
-            onClick={toggleLang}
-            aria-label="Toggle language"
-          >
-            {isArabic ? 'EN' : 'AR'}
-          </button>
-        )}
-        {effectiveSetDark && (
-          <button
-            className="theme-toggle"
-            onClick={toggleDark}
-            aria-label="Toggle dark mode"
-          >
-            <span className="material-symbols-outlined">
-              {effectiveDark ? 'light_mode' : 'dark_mode'}
-            </span>
-          </button>
-        )}
+        <button
+          className="lang-toggle"
+          onClick={toggleLang}
+          aria-label="Toggle language"
+        >
+          {isArabic ? 'EN' : 'AR'}
+        </button>
+        <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label="Toggle dark mode"
+        >
+          <span className="material-symbols-outlined">
+            {isDark ? 'light_mode' : 'dark_mode'}
+          </span>
+        </button>
       </div>
     </header>
   )

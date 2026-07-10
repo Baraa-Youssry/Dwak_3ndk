@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Search,
   SlidersHorizontal,
@@ -11,6 +11,7 @@ import {
   Truck,
 } from "lucide-react";
 import Header from "./Header";
+import { useSettings } from "./SettingsContext";
 import "./Orders.css";
 
 const FILTER_VALUES = ["All", "Pending", "Shipped", "Delivered"];
@@ -123,22 +124,11 @@ const AVATAR_BG = {
 };
 
 export default function OrderManagement() {
+  const { lang } = useSettings();
   const [activeFilter, setActiveFilter] = useState("All");
   const [query, setQuery] = useState("");
-  const [language, setLanguage] = useState(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("language") || "en";
-    }
-    return "en";
-  });
 
-  const t = PAGE_TEXT[language];
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-    localStorage.setItem("language", language);
-  }, [language]);
+  const t = PAGE_TEXT[lang];
 
   const filteredOrders = useMemo(() => {
     return ORDERS.filter((order) => {
@@ -153,11 +143,7 @@ export default function OrderManagement() {
 
   return (
     <div className="app-shell">
-      <Header
-        activePage="orders"
-        language={language}
-        onToggleLanguage={() => setLanguage(language === "ar" ? "en" : "ar")}
-      />
+      <Header />
 
       <main className="main-content">
         {/* Header & Stats */}
@@ -213,7 +199,7 @@ export default function OrderManagement() {
                     className={`filter-tab${activeFilter === filter ? " filter-tab--active" : ""}`}
                     onClick={() => setActiveFilter(filter)}
                   >
-                    {FILTER_LABELS[language][index]}
+                    {FILTER_LABELS[lang][index]}
                   </button>
                 ))}
               </div>
@@ -271,7 +257,7 @@ export default function OrderManagement() {
                     <td data-label="Status">
                       <span className={STATUS_CLASS[order.status]}>
                         <span className="status-dot" />
-                        {STATUS_LABELS[language][order.status]}
+                        {STATUS_LABELS[lang][order.status]}
                       </span>
                     </td>
                     <td className="cell-amount" data-label="Total Amount">

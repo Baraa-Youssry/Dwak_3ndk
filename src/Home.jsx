@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { useSettings } from "./SettingsContext";
 import {
   Moon, Sun, Search, MapPin, Pill, FileText, Store,
   Truck, Loader2, UploadCloud, FileCheck, AlertCircle,
@@ -167,20 +168,9 @@ function calcDist(lat1, lon1, lat2, lon2) {
 ══════════════════════════════════════════════ */
 export default function App() {
 
-  /* ── Theme ── */
-  const [theme, setTheme] = useState(() =>
-    localStorage.getItem("dawak_theme") ??
-    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-  );
-
-  useEffect(() => {
-    const html = document.documentElement;
-    html.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("dawak_theme", theme);
-  }, [theme]);
-
+  /* ── Theme (shared, global via SettingsContext) ── */
+  const { theme, toggleTheme } = useSettings();
   const isDark = theme === "dark";
-  const toggleTheme = () => setTheme(t => t === "dark" ? "light" : "dark");
 
   /* ── Search ── */
   const [query, setQuery]           = useState("");

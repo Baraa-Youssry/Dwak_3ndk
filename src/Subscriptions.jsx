@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Header from "./Header";
 import translations from "./translations";
+import { useSettings } from "./SettingsContext";
 import "./Subscriptions.css";
 
 const TRUST_ICONS = [Truck, ShieldCheck, PauseCircle, BellRing];
@@ -37,13 +38,10 @@ const MEDICINES = [
 const currency = (value, lang) => (lang === "ar" ? `${value.toLocaleString("en-US")} ج.م` : `E£${value.toLocaleString("en-US")}`);
 
 export default function Bundles() {
-  const [theme, setTheme] = useState("dark");
-  const [lang, setLang] = useState("en");
+  const { lang, theme } = useSettings();
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(["metformin", "atorvastatin"]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  const toggleLang = () => setLang((prev) => (prev === "en" ? "ar" : "en"));
   const toggleMedicine = (id) =>
     setSelected((prev) => (prev.includes(id) ? prev.filter((m) => m !== id) : [...prev, id]));
 
@@ -67,13 +65,7 @@ export default function Bundles() {
 
   return (
     <div className="page" data-theme={theme} dir={dir} lang={lang}>
-      <Header
-        activePage="bundles"
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        lang={lang}
-        onToggleLang={toggleLang}
-      />
+      <Header />
 
       <main className="content">
         {/* Hero */}

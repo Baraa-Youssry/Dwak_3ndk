@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from './Header'
 import { text, formatEGP } from './data'
+import { useSettings } from './SettingsContext'
 import './Checkout.css'
 
 
 
-function Checkout({ darkMode, setDarkMode, lang, setLang, items }) {
+function Checkout({ items }) {
   const navigate = useNavigate()
+  const { lang } = useSettings()
   const t = text[lang]
   const isAr = lang === 'ar'
 
@@ -25,18 +27,8 @@ function Checkout({ darkMode, setDarkMode, lang, setLang, items }) {
   }
 
   return (
-    <div
-      className={`cart-app ${darkMode ? 'dark' : ''}`}
-      dir={isAr ? 'rtl' : 'ltr'}
-    >
-      <Header
-        t={t}
-        isAr={isAr}
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-        lang={lang}
-        setLang={setLang}
-      />
+    <div className="cart-app" dir={isAr ? 'rtl' : 'ltr'}>
+      <Header t={t} />
 
       <main className="cart-main checkout-main">
         <div className="cart-heading">

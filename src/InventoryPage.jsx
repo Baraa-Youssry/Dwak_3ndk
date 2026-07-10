@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useSettings } from './SettingsContext';
 import './admin.css';
 
 const allOrders = [
@@ -89,26 +90,11 @@ const ITEMS_PER_PAGE = 4;
 
 export default function InventoryPage() {
   const navigate = useNavigate();
-  const [darkMode, setDarkMode] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') !== 'light';
-    }
-    return true;
-  });
+  const { theme, toggleTheme } = useSettings();
+  const darkMode = theme === 'dark';
   const [search, setSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [actionMenu, setActionMenu] = useState(null);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.remove('light-theme');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.add('light-theme');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [darkMode]);
 
   const filtered = allOrders.filter(
     (o) =>
@@ -169,7 +155,7 @@ export default function InventoryPage() {
         <button
           className="topbar-icon-btn"
           id="dark-mode-toggle"
-          onClick={() => setDarkMode(!darkMode)}
+          onClick={toggleTheme}
           title="تبديل الوضع الليلي"
         >
           {darkMode ? '☀️' : '🌙'}

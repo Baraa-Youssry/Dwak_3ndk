@@ -11,20 +11,16 @@ import InventoryPage from './InventoryPage'
 import { initialItems } from './data'
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false)
-  const [lang, setLang] = useState('en')
   const [items, setItems] = useState(initialItems)
-
-  const shared = { darkMode, setDarkMode, lang, setLang }
 
   return (
     <Routes>
       <Route path="/" element={<Home />} />
       <Route
         path="/cart"
-        element={<Cart {...shared} items={items} setItems={setItems} />}
+        element={<Cart items={items} setItems={setItems} />}
       />
-      <Route path="/checkout" element={<Checkout {...shared} items={items} />} />
+      <Route path="/checkout" element={<Checkout items={items} />} />
       <Route path="/orders" element={<Orders />} />
       <Route path="/subscriptions" element={<Subscriptions />} />
       <Route path="/dashboard" element={<DashboardPage />} />

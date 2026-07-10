@@ -1,10 +1,12 @@
 import { useNavigate, Link } from 'react-router-dom'
 import Header from './Header'
 import { text, crossSell, formatEGP } from './data'
+import { useSettings } from './SettingsContext'
 import './Cart.css'
 
-function Cart({ darkMode, setDarkMode, lang, setLang, items, setItems }) {
+function Cart({ items, setItems }) {
   const navigate = useNavigate()
+  const { lang } = useSettings()
   const t = text[lang]
   const isAr = lang === 'ar'
 
@@ -25,18 +27,8 @@ function Cart({ darkMode, setDarkMode, lang, setLang, items, setItems }) {
   const total = subtotal + taxes
 
   return (
-    <div
-      className={`cart-app ${darkMode ? 'dark' : ''}`}
-      dir={isAr ? 'rtl' : 'ltr'}
-    >
-      <Header
-        t={t}
-        isAr={isAr}
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-        lang={lang}
-        setLang={setLang}
-      />
+    <div className="cart-app" dir={isAr ? 'rtl' : 'ltr'}>
+      <Header t={t} />
 
       <main className="cart-main">
         <div className="cart-heading">

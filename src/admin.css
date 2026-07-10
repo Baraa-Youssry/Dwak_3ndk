@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    Admin panel styles (Dashboard + Inventory)
    Scoped under .admin so they never leak into other pages.
    Variables adapted from index.css; layout from App (3).css.
@@ -172,103 +172,6 @@
   width: 20px;
   text-align: center;
   flex-shrink: 0;
-}
-
-/* ===== TOPBAR ===== */
-.admin .topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 220px;
-  height: 60px;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 0 24px;
-  z-index: 99;
-}
-
-.admin .topbar-search {
-  flex: 1;
-  max-width: 340px;
-  position: relative;
-  margin-right: auto;
-}
-
-.admin .topbar-search input {
-  width: 100%;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 8px 36px 8px 12px;
-  color: var(--text-primary);
-  font-size: 13px;
-  transition: var(--transition);
-}
-
-.admin .topbar-search input:focus {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px var(--accent-blue-dim);
-}
-
-.admin .search-icon {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-.admin .topbar-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.admin .topbar-nav-link {
-  padding: 6px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 13.5px;
-  color: var(--text-secondary);
-  font-weight: 500;
-  transition: var(--transition);
-  cursor: pointer;
-  background: none;
-  border: none;
-}
-
-.admin .topbar-nav-link:hover { color: var(--text-primary); }
-.admin .topbar-nav-link.active { color: var(--text-primary); font-weight: 700; }
-
-.admin .topbar-brand {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--accent-blue);
-  letter-spacing: -0.5px;
-  padding-right: 12px;
-  border-right: 1px solid var(--border-color);
-}
-
-.admin .topbar-icon-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 15px;
-  transition: var(--transition);
-}
-.admin .topbar-icon-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--accent-blue);
 }
 
 /* ===== MAIN CONTENT ===== */
@@ -731,27 +634,6 @@
 .admin .alert-badge.danger { background: var(--accent-red-dim); color: #f85149; }
 .admin .alert-badge.info { background: var(--accent-blue-dim); color: #58a6ff; }
 
-/* ===== NO SIDEBAR TOPBAR ===== */
-.admin .topbar-full {
-  right: 0;
-}
-
-/* ===== ORDERS PAGE SPECIFIC ===== */
-.admin .orders-topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 0 28px;
-  z-index: 99;
-}
-
 .admin .orders-main {
   margin-top: 0;
   padding: 28px;
@@ -767,6 +649,5 @@
 @media (max-width: 768px) {
   .admin .sidebar { display: none; }
   .admin .main-content { margin-right: 0; }
-  .admin .topbar { right: 0; }
   .admin .stats-grid { grid-template-columns: 1fr; }
 }

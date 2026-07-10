@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Design tokens
    ========================================================================== */
 :root {
@@ -127,157 +127,6 @@ button {
 .table-scroll::-webkit-scrollbar-thumb {
   background: var(--color-outline-variant);
   border-radius: 10px;
-}
-
-/* ==========================================================================
-   Sidebar navigation
-   ========================================================================== */
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: var(--sidebar-width);
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  padding: var(--space-md);
-  background-color: var(--color-bg);
-  border-right: 1px solid #f0f0f0;
-}
-
-.sidebar-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 var(--space-sm);
-  margin-bottom: var(--space-xl);
-}
-
-.brand-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.brand-name {
-  font-size: 1.25rem;
-  font-weight: 900;
-  color: var(--color-primary-container);
-  margin: 0;
-}
-
-.sidebar-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 var(--space-sm);
-  margin-bottom: var(--space-xl);
-}
-
-.sidebar-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-full);
-  border: 2px solid var(--color-primary-fixed);
-  object-fit: cover;
-}
-
-.sidebar-user-name {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-on-surface);
-  margin: 0;
-}
-
-.sidebar-user-role {
-  font-size: 0.75rem;
-  color: var(--color-outline);
-  margin: 0;
-}
-
-.sidebar-nav {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sidebar-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  color: var(--color-outline);
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.sidebar-link:hover {
-  background-color: #f7f7f9;
-}
-
-.sidebar-link--active {
-  background-color: #eaf2fe;
-  color: var(--color-primary-container);
-}
-
-.sidebar-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  flex-wrap: wrap;
-}
-
-.theme-toggle,
-.lang-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 10px;
-  border: 1px solid var(--color-outline-variant);
-  border-radius: 999px;
-  background-color: var(--color-surface-container-low);
-  color: var(--color-on-surface);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-.sidebar-cta {
-  margin-top: auto;
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-  border: none;
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  transition: filter 0.2s ease;
-}
-
-.sidebar-cta:hover {
-  filter: brightness(1.1);
-}
-
-/* ==========================================================================
-   Mobile navigation
-   ========================================================================== */
-.mobile-nav {
-  display: none;
 }
 
 /* ==========================================================================
@@ -752,49 +601,9 @@ button {
 /* Mobile: hide sidebar, show bottom nav, remove left margin, add bottom padding
    so content isn't hidden behind the fixed bottom nav */
 @media (max-width: 767px) {
-  .sidebar {
-    display: none;
-  }
-
   .main-content {
     margin-left: 0;
     padding: 24px 16px;
-  }
-
-  .mobile-nav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    z-index: 50;
-    justify-content: space-around;
-    align-items: center;
-    background-color: var(--color-bg);
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) 16px;
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-    border-top: 1px solid #f0f0f0;
-  }
-
-  .mobile-nav-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    color: #9ca3af;
-    padding: 4px 8px;
-  }
-
-  .mobile-nav-link span {
-    font-size: 10px;
-    font-weight: 600;
-  }
-
-  .mobile-nav-link--active {
-    color: var(--color-primary-container);
-    background-color: #eff6ff;
-    border-radius: var(--radius-lg);
   }
 
   .stat-cards {

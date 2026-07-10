@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Design tokens
    ========================================================================== */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap");
@@ -111,166 +111,6 @@ button {
 
 .page[dir="rtl"] {
   direction: rtl;
-}
-
-/* ==========================================================================
-   Top navbar (Header.jsx)
-   ========================================================================== */
-.topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 50;
-  background-color: var(--bg-header);
-  border-bottom: 1px solid var(--border-subtle);
-  font-family: var(--font-heading);
-  letter-spacing: -0.01em;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.topbar-inner {
-  height: var(--header-height);
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-}
-
-.topbar-left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xl);
-  min-width: 0;
-}
-
-.brand {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--accent-blue-light);
-  white-space: nowrap;
-}
-
-.nav-links {
-  display: none;
-  align-items: center;
-  gap: 24px;
-}
-
-.nav-link {
-  color: var(--text-muted);
-  font-weight: 500;
-  transition: color 0.2s ease, transform 0.1s ease;
-}
-
-.nav-link:hover {
-  color: var(--text-primary);
-}
-
-.nav-link:active {
-  transform: scale(0.95);
-}
-
-.nav-link--active {
-  color: var(--text-primary);
-}
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-}
-
-.search-wrap {
-  display: none;
-}
-
-.search-input {
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 6px 16px;
-  font-size: 0.875rem;
-  width: 256px;
-  color: var(--text-primary);
-  outline: none;
-  font-family: var(--font-body);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.search-input::placeholder {
-  color: var(--text-faint);
-}
-
-.search-input:focus {
-  border-color: var(--accent-blue);
-}
-
-.topbar-icons {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.icon-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  padding: 8px;
-  border-radius: var(--radius-full);
-  display: flex;
-  align-items: center;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.icon-btn:hover {
-  background-color: var(--bg-input);
-}
-
-.toggle-btn {
-  gap: 6px;
-  border-radius: var(--radius-full);
-  padding: 6px 10px;
-  border: 1px solid var(--border-subtle);
-}
-
-.toggle-label {
-  font-size: 12px;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  letter-spacing: 0.02em;
-}
-
-.menu-toggle {
-  display: flex;
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  padding: 6px;
-}
-
-.mobile-menu {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 24px 16px;
-  background-color: var(--bg-header);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.mobile-menu-link {
-  color: var(--text-muted);
-  font-weight: 500;
-  padding: 12px 4px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.mobile-menu-link:last-child {
-  border-bottom: none;
-}
-
-.mobile-menu-link--active {
-  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -682,18 +522,6 @@ button {
 }
 
 @media (min-width: 768px) {
-  .nav-links {
-    display: flex;
-  }
-
-  .menu-toggle {
-    display: none;
-  }
-
-  .mobile-menu {
-    display: none !important;
-  }
-
   .pricing-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -721,10 +549,6 @@ button {
 }
 
 @media (min-width: 1024px) {
-  .search-wrap {
-    display: block;
-  }
-
   .trust-grid {
     grid-template-columns: repeat(4, 1fr);
   }

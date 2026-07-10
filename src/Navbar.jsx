@@ -13,8 +13,8 @@ export default function Navbar() {
     : [['Search', '#search-section'], ['Pharmacies', '#map-section'], ['Upload Rx', '#upload-section']]
 
   const pages = isAr
-    ? [['الأدوية', '/medications'], ['الباقات', '/subscriptions'], ['طلباتي', '/orders'], ['المخزون', '/inventory']]
-    : [['Medications', '/medications'], ['Plans', '/subscriptions'], ['Orders', '/orders'], ['Inventory', '/inventory']]
+    ? [['الأدوية', '/medications'], ['الصيدليات', '/pharmacies'], ['الباقات', '/subscriptions'], ['طلباتي', '/orders'], ['المخزون', '/inventory']]
+    : [['Medications', '/medications'], ['Pharmacies', '/pharmacies'], ['Plans', '/subscriptions'], ['Orders', '/orders'], ['Inventory', '/inventory']]
 
   const iconBtn =
     'flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200 hover:scale-105 ' +

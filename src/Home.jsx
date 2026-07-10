@@ -6,6 +6,7 @@ import {
   Sparkles, X, ShieldCheck, Clock, Star,
 } from "lucide-react";
 import L from "leaflet";
+import "./home.css";
 
 /* ══════════════════════════════════════════════
    DATABASE — Egyptian Medicines

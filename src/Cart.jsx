@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import Header from './Header'
 import { text, crossSell, formatEGP } from './data'
 import './Cart.css'
@@ -83,7 +83,7 @@ function Cart({ darkMode, setDarkMode, lang, setLang, items, setItems }) {
             ))}
 
             <div className="continue-shopping">
-              <button>
+              <button onClick={() => navigate('/')}>
                 <span className="material-symbols-outlined">
                   {isAr ? 'arrow_forward' : 'arrow_back'}
                 </span>
@@ -155,22 +155,22 @@ function Cart({ darkMode, setDarkMode, lang, setLang, items, setItems }) {
       </main>
 
       <nav className="bottom-nav">
-        <a href="#">
+        <Link to="/">
           <span className="material-symbols-outlined">home</span>
           <span>{t.navHomeBottom}</span>
-        </a>
-        <a href="#">
+        </Link>
+        <Link to="/orders">
           <span className="material-symbols-outlined">receipt_long</span>
           <span>{t.navOrders}</span>
-        </a>
-        <a href="#" className="active">
+        </Link>
+        <Link to="/cart" className="active">
           <span className="material-symbols-outlined">shopping_basket</span>
           <span>{t.navCart}</span>
-        </a>
-        <a href="#">
+        </Link>
+        <Link to="/dashboard">
           <span className="material-symbols-outlined">person</span>
           <span>{t.navAccount}</span>
-        </a>
+        </Link>
       </nav>
     </div>
   )

@@ -1,17 +1,52 @@
 import { Link } from 'react-router-dom'
 
-function Header({ t, isAr, darkMode, setDarkMode,  setLang, minimal }) {
+function Header(props) {
+  const {
+    t,
+    isAr,
+    darkMode,
+    setDarkMode,
+    lang,
+    setLang,
+    minimal,
+    // alternative prop names used by some pages
+    language,
+    onToggleLanguage,
+    theme,
+    onToggleTheme,
+    onToggleLang,
+  } = props || {}
+
+  const effectiveLang = lang ?? language ?? 'ar'
+  const effectiveSetLang = setLang ?? onToggleLanguage ?? onToggleLang
+  const effectiveDark = darkMode ?? theme === 'dark'
+  const effectiveSetDark = setDarkMode ?? onToggleTheme
+  const isArabic = isAr ?? effectiveLang === 'ar'
+
+  const text = {
+    brand: t?.brand ?? 'دواك عندك',
+    navHome: t?.navHome ?? (isArabic ? 'الرئيسية' : 'Home'),
+    navPharmacies: t?.navPharmacies ?? (isArabic ? 'الباقات' : 'Plans'),
+    navOffers: t?.navOffers ?? (isArabic ? 'طلباتي' : 'Orders'),
+    searchPlaceholder:
+      t?.searchPlaceholder ??
+      (isArabic ? 'ابحث عن الأدوية...' : 'Search medications...'),
+  }
+
+  const toggleLang = () => effectiveSetLang?.(isArabic ? 'en' : 'ar')
+  const toggleDark = () => effectiveSetDark?.(!effectiveDark)
+
   return (
     <header className="top-app-bar">
       <div className="header-left">
         <Link to="/" className="brand">
-          {t.brand}
+          {text.brand}
         </Link>
         {!minimal && (
           <nav className="main-nav">
-            <a href="#">{t.navHome}</a>
-            <a href="#">{t.navPharmacies}</a>
-            <a href="#">{t.navOffers}</a>
+            <Link to="/">{text.navHome}</Link>
+            <Link to="/subscriptions">{text.navPharmacies}</Link>
+            <Link to="/orders">{text.navOffers}</Link>
           </nav>
         )}
       </div>
@@ -19,36 +54,40 @@ function Header({ t, isAr, darkMode, setDarkMode,  setLang, minimal }) {
         {!minimal && (
           <div className="search-box">
             <span className="material-symbols-outlined">search</span>
-            <input type="text" placeholder={t.searchPlaceholder} />
+            <input type="text" placeholder={text.searchPlaceholder} />
           </div>
         )}
         {!minimal && (
           <>
-            <button className="icon-btn" aria-label="Cart">
+            <Link to="/cart" className="icon-btn" aria-label="Cart">
               <span className="material-symbols-outlined">shopping_cart</span>
               <span className="cart-badge">3</span>
-            </button>
-            <button className="icon-btn" aria-label="Account">
+            </Link>
+            <Link to="/dashboard" className="icon-btn" aria-label="Account">
               <span className="material-symbols-outlined">account_circle</span>
-            </button>
+            </Link>
           </>
         )}
-        <button
-          className="lang-toggle"
-          onClick={() => setLang(isAr ? 'en' : 'ar')}
-          aria-label="Toggle language"
-        >
-          {isAr ? 'EN' : 'AR'}
-        </button>
-        <button
-          className="theme-toggle"
-          onClick={() => setDarkMode(!darkMode)}
-          aria-label="Toggle dark mode"
-        >
-          <span className="material-symbols-outlined">
-            {darkMode ? 'light_mode' : 'dark_mode'}
-          </span>
-        </button>
+        {effectiveSetLang && (
+          <button
+            className="lang-toggle"
+            onClick={toggleLang}
+            aria-label="Toggle language"
+          >
+            {isArabic ? 'EN' : 'AR'}
+          </button>
+        )}
+        {effectiveSetDark && (
+          <button
+            className="theme-toggle"
+            onClick={toggleDark}
+            aria-label="Toggle dark mode"
+          >
+            <span className="material-symbols-outlined">
+              {effectiveDark ? 'light_mode' : 'dark_mode'}
+            </span>
+          </button>
+        )}
       </div>
     </header>
   )

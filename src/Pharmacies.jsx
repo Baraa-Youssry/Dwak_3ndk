@@ -5,8 +5,16 @@ import Navbar from "./Navbar";
 import { useSettings } from "./SettingsContext";
 import pharmacies from "./data/pharmacies.json";
 
+const page = "min-h-screen bg-white text-slate-800 dark:bg-[#0d1117] dark:text-slate-200";
+const mapBox = "lg:col-span-8 h-[450px] overflow-hidden rounded-3xl border border-slate-200 dark:border-white/[0.06]";
+const listBox = "lg:col-span-4 flex max-h-[450px] flex-col gap-3 overflow-y-auto";
+const card = "rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/[0.07] dark:bg-[#161b22]";
+const badgeOpen = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400";
+const badgeClosed = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-slate-100 text-slate-500 dark:bg-white/5 dark:text-slate-500";
+
 export default function Pharmacies() {
-  const { lang } = useSettings();
+  const settings = useSettings();
+  const lang = settings.lang;
   const isAr = lang === "ar";
   const mapRef = useRef(null);
   const mapInst = useRef(null);
@@ -51,10 +59,7 @@ export default function Pharmacies() {
   }, [isAr, t.open, t.closed]);
 
   return (
-    <div
-      className="min-h-screen bg-white text-slate-800 dark:bg-[#0d1117] dark:text-slate-200"
-      dir={isAr ? "rtl" : "ltr"}
-    >
+    <div className={page} dir={isAr ? "rtl" : "ltr"}>
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-6 py-10">
@@ -65,32 +70,22 @@ export default function Pharmacies() {
 
         <div className="mt-6 grid gap-5 lg:grid-cols-12">
           {/* Map */}
-          <div className="lg:col-span-8 h-[450px] overflow-hidden rounded-3xl border border-slate-200 dark:border-white/[0.06]">
+          <div className={mapBox}>
             <div ref={mapRef} className="h-full w-full" />
           </div>
 
           {/* Pharmacy list */}
-          <div className="lg:col-span-4 flex max-h-[450px] flex-col gap-3 overflow-y-auto">
+          <div className={listBox}>
             {pharmacies.map((p) => {
               const isOpen = p.status === "open";
+              const dot = isOpen
+                ? "h-1.5 w-1.5 rounded-full animate-pulse bg-emerald-500"
+                : "h-1.5 w-1.5 rounded-full bg-slate-400";
               return (
-                <div
-                  key={p.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/[0.07] dark:bg-[#161b22]"
-                >
+                <div key={p.id} className={card}>
                   <div className="flex items-center justify-between">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                        isOpen
-                          ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
-                          : "bg-slate-100 text-slate-500 dark:bg-white/5 dark:text-slate-500"
-                      }`}
-                    >
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          isOpen ? "animate-pulse bg-emerald-500" : "bg-slate-400"
-                        }`}
-                      />
+                    <span className={isOpen ? badgeOpen : badgeClosed}>
+                      <span className={dot} />
                       {isOpen ? t.open : t.closed}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-500">
@@ -112,7 +107,7 @@ export default function Pharmacies() {
                       {isAr ? p.hoursAr : p.hoursEn}
                     </span>
                     <a
-                      href={`tel:${p.phone}`}
+                      href={"tel:" + p.phone}
                       className="inline-flex items-center gap-1 text-blue-600 hover:underline dark:text-blue-400"
                     >
                       <Phone className="h-3.5 w-3.5" />

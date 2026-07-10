@@ -4,8 +4,16 @@ import Navbar from "./Navbar";
 import { useSettings } from "./SettingsContext";
 import medications from "./data/medications.json";
 
+const page = "min-h-screen bg-white text-slate-800 dark:bg-[#0d1117] dark:text-slate-200";
+const card = "rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-md dark:border-white/[0.07] dark:bg-[#161b22] dark:hover:border-blue-500/40";
+const iconBox = "flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400";
+const inputCls = "w-full rounded-2xl border border-slate-200 bg-slate-50 py-3.5 ps-12 pe-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-white/[0.08] dark:bg-[#0d1117] dark:text-slate-100";
+const rxYes = "mt-4 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400";
+const rxNo = "mt-4 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400";
+
 export default function Medications() {
-  const { lang } = useSettings();
+  const settings = useSettings();
+  const lang = settings.lang;
   const isAr = lang === "ar";
   const [query, setQuery] = useState("");
 
@@ -19,7 +27,7 @@ export default function Medications() {
     noRx: isAr ? "بدون روشتة" : "No prescription needed",
     noResults: isAr ? "لا توجد نتائج مطابقة." : "No matching results.",
     currency: isAr ? "ج.م" : "EGP",
-    count: (n) => (isAr ? `${n} دواء` : `${n} medicines`),
+    count: (n) => (isAr ? n + " دواء" : n + " medicines"),
   };
 
   const q = query.trim().toLowerCase();
@@ -35,10 +43,7 @@ export default function Medications() {
   });
 
   return (
-    <div
-      className="min-h-screen bg-white text-slate-800 dark:bg-[#0d1117] dark:text-slate-200"
-      dir={isAr ? "rtl" : "ltr"}
-    >
+    <div className={page} dir={isAr ? "rtl" : "ltr"}>
       <Navbar />
 
       <main className="mx-auto max-w-5xl px-6 py-10">
@@ -55,7 +60,7 @@ export default function Medications() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.placeholder}
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3.5 ps-12 pe-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 dark:border-white/[0.08] dark:bg-[#0d1117] dark:text-slate-100"
+            className={inputCls}
           />
         </div>
 
@@ -66,13 +71,10 @@ export default function Medications() {
         {/* Results */}
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {results.map((m) => (
-            <div
-              key={m.id}
-              className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-md dark:border-white/[0.07] dark:bg-[#161b22] dark:hover:border-blue-500/40"
-            >
+            <div key={m.id} className={card}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400">
+                  <span className={iconBox}>
                     <Pill className="h-5 w-5" />
                   </span>
                   <h3 className="font-bold text-slate-900 dark:text-white">
@@ -91,13 +93,7 @@ export default function Medications() {
                 {isAr ? m.descAr : m.descEn}
               </p>
 
-              <span
-                className={`mt-4 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold ${
-                  m.rxRequired
-                    ? "bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400"
-                    : "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400"
-                }`}
-              >
+              <span className={m.rxRequired ? rxYes : rxNo}>
                 {m.rxRequired ? <AlertCircle className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
                 {m.rxRequired ? t.rx : t.noRx}
               </span>

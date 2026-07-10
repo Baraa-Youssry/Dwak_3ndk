@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import './App.css'
 import Home from './Home'
+import Medications from './Medications'
 import Cart from './Cart'
 import Checkout from './Checkout'
 import Orders from './Orders'
@@ -16,6 +17,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/medications" element={<Medications />} />
       <Route
         path="/cart"
         element={<Cart items={items} setItems={setItems} />}

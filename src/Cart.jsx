@@ -1,5 +1,5 @@
 import { useNavigate, Link } from 'react-router-dom'
-import Header from './Header'
+import Navbar from './Navbar'
 import { text, crossSell, formatEGP } from './data'
 import { useSettings } from './SettingsContext'
 import './Cart.css'
@@ -28,7 +28,7 @@ function Cart({ items, setItems }) {
 
   return (
     <div className="cart-app" dir={isAr ? 'rtl' : 'ltr'}>
-      <Header t={t} />
+      <Navbar />
 
       <main className="cart-main">
         <div className="cart-heading">

@@ -10,7 +10,7 @@ import {
   ClipboardClock,
   Truck,
 } from "lucide-react";
-import Header from "./Header";
+import Navbar from "./Navbar";
 import { useSettings } from "./SettingsContext";
 import "./Orders.css";
 
@@ -143,7 +143,7 @@ export default function OrderManagement() {
 
   return (
     <div className="app-shell">
-      <Header />
+      <Navbar />
 
       <main className="main-content">
         {/* Header & Stats */}

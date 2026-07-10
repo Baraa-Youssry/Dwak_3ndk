@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useSettings } from './SettingsContext';
+import Navbar from './Navbar';
 import './admin.css';
 
 const allOrders = [
@@ -79,19 +78,9 @@ const stats = [
   { label: 'إجمالي المبيعات', value: '42,500 ج.م', change: '+8%', dir: 'up', icon: '📷', colorClass: 'stat-icon-purple' },
 ];
 
-const navLinks = [
-  { label: 'الصفحة الرئيسية', active: false },
-  { label: 'الصيدليات', active: false },
-  { label: 'الأدوية', active: false },
-  { label: 'المخزون', active: true },
-];
-
 const ITEMS_PER_PAGE = 4;
 
 export default function InventoryPage() {
-  const navigate = useNavigate();
-  const { theme, toggleTheme } = useSettings();
-  const darkMode = theme === 'dark';
   const [search, setSearch] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [actionMenu, setActionMenu] = useState(null);
@@ -111,56 +100,7 @@ export default function InventoryPage() {
 
   return (
     <div className="admin" dir="rtl" lang="ar" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      {/* Topbar */}
-      <header className="topbar topbar-full">
-        <div className="topbar-search" style={{ marginRight: 0 }}>
-          <span className="search-icon">🔍</span>
-          <input
-            type="text"
-            placeholder="ابحث..."
-            id="orders-search-top"
-            style={{ direction: 'rtl', paddingRight: '12px', paddingLeft: '34px' }}
-          />
-        </div>
-
-        <button
-          className="btn btn-ghost"
-          id="back-to-dashboard-btn"
-          onClick={() => navigate('/dashboard')}
-          style={{ fontSize: 12, padding: '6px 12px', marginRight: 8 }}
-        >
-          ← لوحة التحكم
-        </button>
-
-        <div style={{ flex: 1 }} />
-
-        <nav className="topbar-nav-links">
-          {navLinks.map((link, i) => (
-            <button
-              key={i}
-              className={`topbar-nav-link ${link.active ? 'active' : ''}`}
-            >
-              {link.label}
-            </button>
-          ))}
-        </nav>
-
-        <div
-          className="topbar-brand"
-          style={{ borderRight: 'none', borderLeft: '1px solid var(--border-color)', paddingRight: 0, paddingLeft: 16, marginLeft: 8 }}
-        >
-          دواك عندك
-        </div>
-
-        <button
-          className="topbar-icon-btn"
-          id="dark-mode-toggle"
-          onClick={toggleTheme}
-          title="تبديل الوضع الليلي"
-        >
-          {darkMode ? '☀️' : '🌙'}
-        </button>
-      </header>
+      <Navbar />
 
       {/* Main Content */}
       <main className="orders-main fade-in" style={{ flex: 1 }}>

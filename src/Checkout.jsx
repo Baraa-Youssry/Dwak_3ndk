@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import Header from './Header'
+import Navbar from './Navbar'
 import { text, formatEGP } from './data'
 import { useSettings } from './SettingsContext'
 import './Checkout.css'
@@ -28,7 +28,7 @@ function Checkout({ items }) {
 
   return (
     <div className="cart-app" dir={isAr ? 'rtl' : 'ltr'}>
-      <Header t={t} />
+      <Navbar />
 
       <main className="cart-main checkout-main">
         <div className="cart-heading">

@@ -11,7 +11,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
-import Header from "./Header";
+import Navbar from "./Navbar";
 import translations from "./translations";
 import { useSettings } from "./SettingsContext";
 import "./Subscriptions.css";
@@ -65,7 +65,7 @@ export default function Bundles() {
 
   return (
     <div className="page" data-theme={theme} dir={dir} lang={lang}>
-      <Header />
+      <Navbar />
 
       <main className="content">
         {/* Hero */}

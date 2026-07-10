@@ -1,13 +1,12 @@
 import { useEffect, useState, useRef } from "react";
-import { Link, NavLink } from "react-router-dom";
-import { useSettings } from "./SettingsContext";
 import {
-  Moon, Sun, Search, MapPin, Pill, FileText, Store,
+  Search, MapPin, Pill, FileText, Store,
   Truck, Loader2, UploadCloud, FileCheck, AlertCircle,
   Phone, CheckCircle2, ChevronRight, Layers,
-  Sparkles, X, ShieldCheck, Clock, ShoppingCart, LayoutDashboard,
+  Sparkles, X, ShieldCheck, Clock,
 } from "lucide-react";
 import L from "leaflet";
+import Navbar from "./Navbar";
 import "./home.css";
 
 /* ══════════════════════════════════════════════
@@ -168,10 +167,6 @@ function calcDist(lat1, lon1, lat2, lon2) {
 ══════════════════════════════════════════════ */
 export default function App() {
 
-  /* ── Theme (shared, global via SettingsContext) ── */
-  const { theme, toggleTheme } = useSettings();
-  const isDark = theme === "dark";
-
   /* ── Search ── */
   const [query, setQuery]           = useState("");
   const [showDrop, setShowDrop]     = useState(false);
@@ -326,74 +321,9 @@ export default function App() {
       <div dir="rtl">
 
         {/* ╔═══════════════════════════════╗
-            ║         NAVBAR                ║
+            ║         NAVBAR (shared)       ║
             ╚═══════════════════════════════╝ */}
-        <header className="sticky top-0 z-50 border-b backdrop-blur-xl transition-colors duration-300
-            border-slate-200/70 bg-white/85
-            dark:border-white/[0.06] dark:bg-[#161b22]/90">
-          <div className="mx-auto max-w-7xl flex items-center justify-between px-6 py-3.5">
-
-            {/* Logo */}
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/30">
-                <Pill className="h-5 w-5" />
-              </div>
-              <div>
-                <span className="block text-lg font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">دواك عندك</span>
-                <span className="block text-[10px] font-semibold leading-none text-blue-500 dark:text-blue-400 mt-0.5">صيدليات مصر</span>
-              </div>
-            </div>
-
-            {/* Nav links */}
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-500 dark:text-slate-400">
-              {[["البحث عن دواء","#search-section"],["الصيدليات","#map-section"],["رفع روشتة","#upload-section"]].map(([l,h])=>(
-                <a key={l} href={h} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{l}</a>
-              ))}
-              <span className="h-4 w-px bg-slate-200 dark:bg-white/10" />
-              {[["الباقات","/subscriptions"],["طلباتي","/orders"]].map(([l,h])=>(
-                <NavLink key={h} to={h} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{l}</NavLink>
-              ))}
-              <NavLink to="/dashboard" className="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                <LayoutDashboard className="h-4 w-4" />
-                لوحة التحكم
-              </NavLink>
-            </nav>
-
-            {/* Controls */}
-            <div className="flex items-center gap-3">
-              <div className="hidden lg:flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors
-                  border-slate-200 bg-slate-50 text-slate-500
-                  dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"/>
-                مُحدَّث الآن
-              </div>
-
-              <Link
-                to="/cart"
-                aria-label="السلة"
-                className="relative flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200 hover:scale-105
-                    border-slate-200 bg-white text-slate-600 hover:bg-slate-100
-                    dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/10"
-              >
-                <ShoppingCart className="h-5 w-5" />
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-bold text-white">
-                  3
-                </span>
-              </Link>
-
-              <button
-                id="theme-toggle"
-                onClick={toggleTheme}
-                aria-label="تبديل المظهر"
-                className="flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200 hover:scale-105
-                    border-slate-200 bg-white text-slate-600 hover:bg-slate-100
-                    dark:border-white/10 dark:bg-white/[0.06] dark:text-amber-400 dark:hover:bg-white/10"
-              >
-                {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-              </button>
-            </div>
-          </div>
-        </header>
+        <Navbar />
 
         {/* ╔═══════════════════════════════╗
             ║           HERO                ║

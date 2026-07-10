@@ -1,0 +1,72 @@
+[
+  {
+    "id": "seif",
+    "nameAr": "صيدليات سيف — المهندسين",
+    "nameEn": "Seif Pharmacy — Mohandessin",
+    "lat": 30.0618,
+    "lng": 31.2103,
+    "status": "open",
+    "phone": "16267",
+    "hoursAr": "٢٤ ساعة",
+    "hoursEn": "24 hours",
+    "addressAr": "ش. جامعة الدول العربية، المهندسين، الجيزة",
+    "addressEn": "Arab League St, Mohandessin, Giza",
+    "rating": 4.8
+  },
+  {
+    "id": "ezaby",
+    "nameAr": "صيدليات العزبي — الزمالك",
+    "nameEn": "El-Ezaby Pharmacy — Zamalek",
+    "lat": 30.0626,
+    "lng": 31.2197,
+    "status": "open",
+    "phone": "16229",
+    "hoursAr": "٢٤ ساعة",
+    "hoursEn": "24 hours",
+    "addressAr": "ش. 26 يوليو، الزمالك، القاهرة",
+    "addressEn": "26 July St, Zamalek, Cairo",
+    "rating": 4.7
+  },
+  {
+    "id": "ramses",
+    "nameAr": "صيدلية رمسيس — وسط البلد",
+    "nameEn": "Ramses Pharmacy — Downtown",
+    "lat": 30.0642,
+    "lng": 31.2461,
+    "status": "closed",
+    "phone": "+20 2 2575 3333",
+    "hoursAr": "٨ ص – ١٢ م",
+    "hoursEn": "8 AM – 12 AM",
+    "addressAr": "ميدان رمسيس، وسط القاهرة",
+    "addressEn": "Ramses Square, Downtown Cairo",
+    "rating": 4.3
+  },
+  {
+    "id": "dawaa",
+    "nameAr": "صيدليات الدواء — مدينة نصر",
+    "nameEn": "El-Dawaa Pharmacy — Nasr City",
+    "lat": 30.0568,
+    "lng": 31.3301,
+    "status": "open",
+    "phone": "+20 2 2405 1111",
+    "hoursAr": "٢٤ ساعة",
+    "hoursEn": "24 hours",
+    "addressAr": "ش. عباس العقاد، مدينة نصر، القاهرة",
+    "addressEn": "Abbas El-Akkad St, Nasr City, Cairo",
+    "rating": 4.6
+  },
+  {
+    "id": "2050",
+    "nameAr": "صيدليات 2050 — المعادي",
+    "nameEn": "2050 Pharmacy — Maadi",
+    "lat": 29.9602,
+    "lng": 31.2569,
+    "status": "open",
+    "phone": "16399",
+    "hoursAr": "٢٤ ساعة",
+    "hoursEn": "24 hours",
+    "addressAr": "ش. 9، المعادي، القاهرة",
+    "addressEn": "Road 9, Maadi, Cairo",
+    "rating": 4.5
+  }
+]

@@ -201,7 +201,9 @@ export default function App() {
     if (!navigator.geolocation) { setGpsStatus("error"); setGpsLabel("المتصفح لا يدعم GPS"); return; }
     setGpsStatus("loading"); setGpsLabel("جارٍ تحديد الموقع...");
     navigator.geolocation.getCurrentPosition(
-      async ({ coords: { latitude: lat, longitude: lng } }) => {
+      async (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
         setCoords({ latitude: lat, longitude: lng });
         const updated = BASE_PHARMACIES
           .map(p => { const d = calcDist(lat, lng, p.lat, p.lng); return { ...p, distance: d, distLabel: `${d.toFixed(1)} كم` }; })
@@ -210,7 +212,11 @@ export default function App() {
         try {
           const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=ar`);
           const d = await r.json();
-          setGpsLabel(d?.address?.suburb || d?.address?.quarter || d?.address?.city || "موقعك الحالي");
+          let label = "موقعك الحالي";
+          if (d && d.address) {
+            label = d.address.suburb || d.address.quarter || d.address.city || label;
+          }
+          setGpsLabel(label);
         } catch { setGpsLabel(`${lat.toFixed(3)}, ${lng.toFixed(3)}`); }
         setGpsStatus("success");
       },
@@ -282,7 +288,8 @@ export default function App() {
   const focusPharmacy = (p) => {
     if (!mapInst.current) return;
     mapInst.current.setView([p.lat, p.lng], 15, { animate: true });
-    markers.current.find(m => m.pharmacyId === p.id)?.openPopup();
+    const marker = markers.current.find(m => m.pharmacyId === p.id);
+    if (marker) marker.openPopup();
   };
 
   /* ── Prescription OCR ── */
@@ -659,7 +666,7 @@ export default function App() {
                           : "border-blue-500/50 bg-blue-50/40 dark:border-blue-500/30 dark:bg-blue-500/[0.07]"
                         }`}>
                     <input id="rx-upload" type="file" accept="image/*,application/pdf" className="sr-only"
-                      onChange={e => { if (e.target.files?.[0]) runOcr(e.target.files[0].name); }}/>
+                      onChange={e => { if (e.target.files && e.target.files[0]) runOcr(e.target.files[0].name); }}/>
 
                     {upStatus === "idle" && (
                       <>

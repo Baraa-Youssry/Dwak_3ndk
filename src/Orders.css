@@ -284,9 +284,8 @@ button {
    Main content
    ========================================================================== */
 .main-content {
-  margin-left: var(--sidebar-width);
   min-height: 100vh;
-  padding: 24px;
+  padding: 88px 24px 24px;
 }
 
 .page-header {
@@ -746,7 +745,7 @@ button {
 
 @media (min-width: 1024px) {
   .main-content {
-    padding: 40px;
+    padding: 88px 40px 40px;
   }
 }
 
@@ -759,7 +758,7 @@ button {
 
   .main-content {
     margin-left: 0;
-    padding: 16px 16px 96px 16px;
+    padding: 88px 16px 96px 16px;
   }
 
   .mobile-nav {

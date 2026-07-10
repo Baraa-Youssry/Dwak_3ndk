@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import './admin.css';
 
 const allOrders = [
   {
@@ -123,7 +124,7 @@ export default function InventoryPage() {
   );
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="admin" dir="rtl" lang="ar" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* Topbar */}
       <header className="topbar topbar-full">
         <div className="topbar-search" style={{ marginRight: 0 }}>

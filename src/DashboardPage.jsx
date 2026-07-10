@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import './admin.css';
 import {
   AreaChart,
   Area,
@@ -34,9 +35,9 @@ const recentOrders = [
 ];
 
 const navLinks = [
-  { label: 'الصفحة الرئيسية', active: true },
-  { label: 'الصيدليات', active: false },
-  { label: 'الأدوية', active: false },
+  { label: 'الصفحة الرئيسية', to: '/', active: false },
+  { label: 'الصيدليات', to: '/subscriptions', active: false },
+  { label: 'الأدوية', to: '/inventory', active: false },
 ];
 
 const sidebarItems = [
@@ -94,7 +95,7 @@ export default function DashboardPage() {
   }, [darkMode]);
 
   return (
-    <div className="app-layout">
+    <div className="app-layout admin" dir="rtl" lang="ar">
       {/* Sidebar */}
       <aside className="sidebar">
         <div className="sidebar-logo">دواك عندك</div>
@@ -109,6 +110,8 @@ export default function DashboardPage() {
                 onClick={() => {
                   if (item.label === 'مخزون' || item.label === 'المخزون') navigate('/inventory');
                   if (item.label === 'لوحة القيادة') navigate('/dashboard');
+                  if (item.label === 'طلبات') navigate('/orders');
+                  if (item.label === 'صيدليات') navigate('/subscriptions');
                 }}
               >
                 <span className="sidebar-icon">{item.icon}</span>
@@ -128,7 +131,11 @@ export default function DashboardPage() {
 
         <nav className="topbar-nav-links">
           {navLinks.map((link, i) => (
-            <button key={i} className={`topbar-nav-link ${link.active ? 'active' : ''}`}>
+            <button
+              key={i}
+              className={`topbar-nav-link ${link.active ? 'active' : ''}`}
+              onClick={() => navigate(link.to)}
+            >
               {link.label}
             </button>
           ))}

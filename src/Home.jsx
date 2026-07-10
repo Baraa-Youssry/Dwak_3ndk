@@ -1,9 +1,10 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
+import { Link, NavLink } from "react-router-dom";
 import {
   Moon, Sun, Search, MapPin, Pill, FileText, Store,
   Truck, Loader2, UploadCloud, FileCheck, AlertCircle,
-  Phone, CheckCircle2, ChevronRight, Info, Layers,
-  Sparkles, X, ShieldCheck, Clock, Star,
+  Phone, CheckCircle2, ChevronRight, Layers,
+  Sparkles, X, ShieldCheck, Clock, ShoppingCart, LayoutDashboard,
 } from "lucide-react";
 import L from "leaflet";
 import "./home.css";
@@ -160,13 +161,6 @@ function calcDist(lat1, lon1, lat2, lon2) {
   const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
-
-const Stars = ({ rating }) => (
-  <span className="inline-flex items-center gap-0.5 text-amber-400">
-    <Star className="h-3 w-3 fill-amber-400" />
-    <span className="text-[11px] font-bold">{rating}</span>
-  </span>
-);
 
 /* ══════════════════════════════════════════════
    APP
@@ -361,20 +355,41 @@ export default function App() {
             </div>
 
             {/* Nav links */}
-            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-500 dark:text-slate-400">
+            <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-500 dark:text-slate-400">
               {[["البحث عن دواء","#search-section"],["الصيدليات","#map-section"],["رفع روشتة","#upload-section"]].map(([l,h])=>(
                 <a key={l} href={h} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{l}</a>
               ))}
+              <span className="h-4 w-px bg-slate-200 dark:bg-white/10" />
+              {[["الباقات","/subscriptions"],["طلباتي","/orders"]].map(([l,h])=>(
+                <NavLink key={h} to={h} className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{l}</NavLink>
+              ))}
+              <NavLink to="/dashboard" className="inline-flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <LayoutDashboard className="h-4 w-4" />
+                لوحة التحكم
+              </NavLink>
             </nav>
 
             {/* Controls */}
             <div className="flex items-center gap-3">
-              <div className="hidden sm:flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors
+              <div className="hidden lg:flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors
                   border-slate-200 bg-slate-50 text-slate-500
                   dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"/>
                 مُحدَّث الآن
               </div>
+
+              <Link
+                to="/cart"
+                aria-label="السلة"
+                className="relative flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200 hover:scale-105
+                    border-slate-200 bg-white text-slate-600 hover:bg-slate-100
+                    dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/10"
+              >
+                <ShoppingCart className="h-5 w-5" />
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-bold text-white">
+                  3
+                </span>
+              </Link>
 
               <button
                 id="theme-toggle"
